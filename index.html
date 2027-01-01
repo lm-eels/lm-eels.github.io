@@ -97,23 +97,28 @@ sup{color:var(--blue);font:600 .62em/0 var(--sans);vertical-align:super;padding-
 .secondary:hover,.citation-tools button:hover{background:var(--ice);border-color:#9eb4cc}
 svg{width:17px;height:17px;flex:none}
 svg:not([fill]){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.overview{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:32px}
-.overview figure{display:grid;grid-template-rows:clamp(165px,29vw,255px) auto;min-width:0}
-.overview img{width:100%;height:100%;border-radius:9px}
-.robot{object-fit:cover;object-position:50% 80%;background:#ae170f}
-.tracking{object-fit:contain;background:#f8ecea}
-.overview figcaption,.camera-note,.version{font-size:13px;color:var(--muted);line-height:1.6}
-.overview figcaption{padding-top:10px}
-.overview a,.camera-note a{
+.overview{margin-bottom:30px}
+.enlarge{display:block;cursor:zoom-in}
+.overview img{width:100%}
+.overview figcaption,.tracking figcaption,.camera-note,.version{font-size:13px;color:var(--muted);line-height:1.6}
+.overview figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 4px 0}
+.full-size{white-space:nowrap;font-weight:600;text-decoration:none}
+.tracking{float:right;width:33%;margin:22px 0 12px 28px}
+.tracking img{border-radius:8px}
+.tracking figcaption{padding-top:8px}
+.fig-link{
   display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.04em;
   text-transform:uppercase;text-decoration:none;margin-right:6px;color:var(--blue)
 }
-.overview figure:first-child a{color:var(--mars)}
-.overview a:hover,.camera-note a:hover{text-decoration:underline}
+.overview .fig-link{color:var(--mars)}
+.full-size:hover,.fig-link:hover{text-decoration:underline}
 section{border-top:1px solid var(--line);padding:32px 0 36px}
 h2{font:600 30px/1.2 var(--sans);letter-spacing:-.035em}
 #abstract p{font:19px/1.58 var(--serif);margin:16px 0 0;color:#192c41;text-wrap:pretty}
-.task-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}
+#play-pair{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--navy);font-size:13px;font-weight:600;padding:0 14px;min-height:38px;border:1px solid #c3d0dd;border-radius:7px}
+#play-pair:hover{background:var(--ice)}
+#play-pair svg{width:13px;height:13px}
+.task-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
 .task-picker button{
   padding:12px 6px;background:white;border-bottom:2px solid var(--line);
   color:var(--muted);font-size:15px;line-height:1.4;text-align:center
@@ -125,7 +130,13 @@ h2{font:600 30px/1.2 var(--sans);letter-spacing:-.035em}
 .task{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .task h3{grid-column:1/-1;margin-top:24px}
 .task-picker:not([hidden])+.comparisons h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.task img{width:100%;border-radius:0 0 7px 7px}
+.task video{display:block;width:100%;height:auto;aspect-ratio:400/224;object-fit:contain;background:var(--navy);border-radius:0 0 7px 7px}
+.player{position:relative}
+.play-video{position:absolute;inset:0;background:transparent}
+.play-video::before,.play-video::after{content:"";position:absolute}
+.play-video::before{left:12px;bottom:12px;width:40px;height:40px;border:1px solid #ffffffae;border-radius:50%;background:#0b2447df}
+.play-video::after{left:28px;bottom:25px;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid white}
+.play-video:hover::before,.play-video:focus-visible::before{background:var(--blue)}
 .task figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:7px 7px 0 0;font-size:14px;font-weight:600}
 .earth figcaption{background:var(--ice);color:#174e86}
 .mars figcaption{background:var(--clay);color:#9e3021}
@@ -154,11 +165,13 @@ footer span{font-size:16px;margin-left:4px}
   .task-picker{gap:7px}
   .task-picker button{font-size:14px;padding-inline:3px;text-wrap:balance}
   .task-picker button span{display:block;margin:0 0 4px}
-  .overview,.task{gap:10px}
+  .task{gap:10px}
   .overview figcaption,.camera-note{font-size:12px}
   .overview{margin-bottom:24px}
   section{padding:26px 0}
   #abstract p{font-size:18px}
+  #abstract{display:flex;flex-direction:column}
+  .tracking{float:none;width:min(100%,320px);margin:22px auto 0;order:1}
 }
 @media(max-width:570px){
   main{width:calc(100% - 36px);padding-bottom:28px}
@@ -173,15 +186,13 @@ footer span{font-size:16px;margin-left:4px}
   .institutions{font-size:12.5px;gap:0 13px;margin-top:10px}
   .actions{margin:20px auto 24px;gap:9px}
   .actions a{padding:0 13px;gap:7px;font-size:13px}
-  .overview{gap:9px;grid-template-columns:1.33fr 1fr}
-  .overview figure{grid-template-rows:30vw auto}
-  .overview img{border-radius:6px}
-  .overview figcaption{font-size:11.5px;padding-top:7px;line-height:1.45}
-  .overview a{font-size:10px;display:block;margin-bottom:1px}
+  .overview figcaption{padding:8px 0 0;gap:8px;line-height:1.5}
   .overview{margin-bottom:19px}
   section{padding:23px 0 26px}
   h2{font-size:25px}
   #abstract p{font-size:17px;line-height:1.55;margin-top:12px}
+  #play-pair{font-size:12px;padding:0 10px;gap:5px}
+  #tasks .section-head{margin-bottom:0}
   .task-picker{gap:5px;margin:9px 0 14px}
   .task-picker button{font-size:13px;line-height:1.3}
   .task{grid-template-columns:1fr;gap:13px}
@@ -202,7 +213,7 @@ footer span{font-size:16px;margin-left:4px}
 }
 @media print {
   main{width:100%;padding:0}
-  nav,.skip,.actions,.citation-tools,.task-picker,footer{display:none!important}
+  nav,.skip,.actions,.citation-tools,.task-picker,footer,#play-pair,.full-size,.play-video{display:none!important}
   h1{font-size:27pt}
   .comparisons .task[hidden]{display:grid!important}
   .comparisons .task h3{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}
@@ -238,24 +249,33 @@ footer span{font-size:16px;margin-left:4px}
     <a class="secondary" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13.5c0-5.1 2.4-8.2 7.2-9.2v2.5C7.6 7.6 6.4 9 6.2 11H11v8H3zm10.5 0c0-5.1 2.4-8.2 7.2-9.2v2.5c-2.6.8-3.8 2.2-4 4.2h4.8v8h-8z"/></svg>Cite this paper</a>
   </div>
 </header>
-<div class="overview">
-  <figure>
-    <img class="robot" src="figures/robot.png" width="626" height="379" fetchpriority="high" alt="The articulated LM-EELS robot on red-lit sand with its head-mounted gripper raised.">
-    <figcaption><a href="lm-eels-v1-corrected.pdf#page=1" aria-label="Figure 1 in the paper">Fig. 1</a> LM-EELS in the Mars-analogue testbed</figcaption>
-  </figure>
-  <figure>
-    <img class="tracking" src="figures/tracking.png" width="900" height="600" alt="Diagram showing the displacement from the current gripper position to its target.">
-    <figcaption><a href="lm-eels-v1-corrected.pdf#page=4" aria-label="Figure 2 in the paper">Fig. 2</a> End-effector tracking</figcaption>
-  </figure>
-</div>
+<figure class="overview">
+  <a class="enlarge" href="figures/figure-1.png" aria-label="View Figure 1 at full resolution">
+    <img src="figures/figure-1.png" width="1581" height="796" fetchpriority="high" alt="Generalist humanoids on Earth and specialized robots for space flank LM-EELS, shown moving on red-lit sand, transferring a sample and cleaning a solar panel and camera.">
+  </a>
+  <figcaption>
+    <span><a class="fig-link" href="lm-eels-v1-corrected.pdf#page=1" aria-label="Figure 1 in the paper">Fig. 1</a> LM-EELS extends the idea of general-purpose robots on Earth to space exploration.</span>
+    <a class="full-size" href="figures/figure-1.png">Full size <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>
 <section id="abstract" aria-labelledby="abstract-title">
   <h2 id="abstract-title">Abstract</h2>
   <p>Recent advances in generalist robot models and versatile embodiments, such as humanoids, are enabling robots to perform an increasingly diverse range of tasks in human-centered environments. Planetary exploration demands comparable versatility, but under stringent size, weight, and power (SWaP) constraints and in extreme, unstructured terrain that makes many terrestrial embodiments difficult to deploy. We investigate whether this emerging paradigm of general-purpose robotics can be extended to planetary exploration.</p>
+  <figure class="tracking">
+    <img src="figures/tracking.png" loading="lazy" width="900" height="600" alt="Diagram showing the displacement from the current gripper position to its target.">
+    <figcaption><a class="fig-link" href="lm-eels-v1-corrected.pdf#page=4" aria-label="Figure 2 in the paper">Fig. 2</a> End-effector tracking</figcaption>
+  </figure>
   <p>We explore one path toward this goal by pairing generalist robot policies with a versatile planetary embodiment. We realize this embodiment as LM-EELS by extending EELS [25, 27], an extreme-terrain robot, into a loco-manipulator that uses its articulated body for locomotion, support, and manipulation. Policies developed for conventional terrestrial robots, however, cannot directly control LM-EELS due to differences in morphology, observation space, and action space. We bridge this embodiment gap by aligning visual observations and task-space actions, and develop a constrained whole-body controller that realizes policy commands on LM-EELS without target-embodiment policy training.</p>
   <p>Through hardware experiments, we characterize generalization gaps across three dimensions: task, embodiment, and environment. Existing generalist policies exhibit a substantial task-generalization gap, failing zero-shot on three space-relevant manipulation tasks even on the terrestrial embodiment. Following task-specific adaptation, our pipeline enables policy transfer to LM-EELS without target-embodiment training. Performance generally declines after transfer, although mean progress improves on some tasks. Deployment in a Mars-analogue environment further exposes an environment-generalization gap. Qualitative demonstrations of locomotion and transitions to supported manipulation complement these results. Together, our findings identify task, embodiment, and environment generalization as distinct challenges and opportunities on the path toward general-purpose space exploration.</p>
 </section>
 <section id="tasks" aria-labelledby="tasks-title">
-  <h2 id="tasks-title">Manipulation tasks</h2>
+  <div class="section-head">
+    <h2 id="tasks-title">Manipulation tasks</h2>
+    <button type="button" id="play-pair" hidden>
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13L14 8Z"/></svg>
+      <span>Play both</span>
+    </button>
+  </div>
   <div class="task-picker" hidden role="group" aria-label="Choose a manipulation task">
     <button type="button" aria-controls="task-1"><span>T1</span> Test-tube transfer</button>
     <button type="button" aria-controls="task-2"><span>T2</span> Camera-lens cleaning</button>
@@ -266,37 +286,61 @@ footer span{font-size:16px;margin-left:4px}
       <h3>Test-tube transfer</h3>
       <figure class="earth">
         <figcaption>SO-101 <span>Earth</span></figcaption>
-        <img src="figures/earth-1.png" loading="lazy" width="442" height="247" alt="Test-tube transfer with SO-101 on Earth, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/earth-1.png" src="videos/earth-test-tube-transfer.mp4" aria-label="Test-tube transfer with SO-101 on Earth">
+            <a href="videos/earth-test-tube-transfer.mp4">Watch test-tube transfer with SO-101</a>
+          </video>
+        </div>
       </figure>
       <figure class="mars">
         <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
-        <img src="figures/mars-1.png" loading="lazy" width="442" height="247" alt="Test-tube transfer with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/mars-1.png" src="videos/mars-test-tube-transfer.mp4" aria-label="Test-tube transfer with LM-EELS in the Mars-analogue testbed">
+            <a href="videos/mars-test-tube-transfer.mp4">Watch test-tube transfer with LM-EELS</a>
+          </video>
+        </div>
       </figure>
     </div>
     <div class="task" id="task-2">
       <h3>Camera-lens cleaning</h3>
       <figure class="earth">
         <figcaption>SO-101 <span>Earth</span></figcaption>
-        <img src="figures/earth-2.png" loading="lazy" width="442" height="247" alt="Camera-lens cleaning with SO-101 on Earth, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/earth-2.png" src="videos/earth-camera-lens-cleaning.mp4" aria-label="Camera-lens cleaning with SO-101 on Earth">
+            <a href="videos/earth-camera-lens-cleaning.mp4">Watch camera-lens cleaning with SO-101</a>
+          </video>
+        </div>
       </figure>
       <figure class="mars">
         <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
-        <img src="figures/mars-2.png" loading="lazy" width="442" height="247" alt="Camera-lens cleaning with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/mars-2.png" src="videos/mars-camera-lens-cleaning.mp4" aria-label="Camera-lens cleaning with LM-EELS in the Mars-analogue testbed">
+            <a href="videos/mars-camera-lens-cleaning.mp4">Watch camera-lens cleaning with LM-EELS</a>
+          </video>
+        </div>
       </figure>
     </div>
     <div class="task" id="task-3">
       <h3>Solar-panel cleaning</h3>
       <figure class="earth">
         <figcaption>SO-101 <span>Earth</span></figcaption>
-        <img src="figures/earth-3.png" loading="lazy" width="442" height="247" alt="Solar-panel cleaning with SO-101 on Earth, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/earth-3.png" src="videos/earth-solar-panel-cleaning.mp4" aria-label="Solar-panel cleaning with SO-101 on Earth">
+            <a href="videos/earth-solar-panel-cleaning.mp4">Watch solar-panel cleaning with SO-101</a>
+          </video>
+        </div>
       </figure>
       <figure class="mars">
         <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
-        <img src="figures/mars-3.png" loading="lazy" width="442" height="247" alt="Solar-panel cleaning with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+        <div class="player">
+          <video controls muted playsinline preload="none" width="400" height="224" poster="figures/mars-3.png" src="videos/mars-solar-panel-cleaning.mp4" aria-label="Solar-panel cleaning with LM-EELS in the Mars-analogue testbed">
+            <a href="videos/mars-solar-panel-cleaning.mp4">Watch solar-panel cleaning with LM-EELS</a>
+          </video>
+        </div>
       </figure>
     </div>
   </div>
-  <p class="camera-note"><a href="lm-eels-v1-corrected.pdf#page=6" aria-label="Figure 3 in the paper">Fig. 3</a> Insets show the view from each robot’s onboard camera.</p>
+  <p class="camera-note">Each video shows a 4.8-second excerpt. The preview images from <a href="lm-eels-v1-corrected.pdf#page=6">Fig. 3</a> include the onboard camera views.</p>
 </section>
 <section id="citation" aria-labelledby="bib-title">
   <div class="section-head">
@@ -328,16 +372,61 @@ footer span{font-size:16px;margin-left:4px}
 <script>
 const picker = document.querySelector('.task-picker');
 const buttons = picker.querySelectorAll('button');
-const showTask = selected => {
+const playPair = document.getElementById('play-pair');
+let pair = [];
+function updatePlayButton() {
+  const playing = pair.every(v => !v.paused && !v.ended);
+  playPair.querySelector('span').textContent = playing ? 'Pause both' : 'Play both';
+  playPair.querySelector('path').setAttribute('d', playing ? 'M3 2h4v12H3zm6 0h4v12H9z' : 'M3 1.5v13L14 8Z');
+}
+function showTask(selected) {
+  if (selected.getAttribute('aria-pressed') === 'true') return;
+  for (const v of pair) {
+    v.pause();
+    if (v.networkState !== v.NETWORK_EMPTY) v.load();
+  }
   for (const button of buttons) {
     const active = button === selected;
     button.setAttribute('aria-pressed', String(active));
     document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
   }
-};
+  const id = selected.getAttribute('aria-controls');
+  pair = Array.from(document.getElementById(id).querySelectorAll('video'));
+  playPair.setAttribute('aria-controls',id);
+  updatePlayButton();
+}
+for (const video of document.querySelectorAll('.task video')) {
+  const start = document.createElement('button');
+  start.className = 'play-video';
+  start.setAttribute('aria-label', 'Play ' + video.getAttribute('aria-label'));
+  start.addEventListener('click', () => video.play().catch(updatePlayButton));
+  video.after(start);
+  video.controls = false;
+  video.addEventListener('play', () => {
+    video.controls = true;
+    if (document.activeElement === start) video.focus({preventScroll:true});
+    start.hidden = true;
+    updatePlayButton();
+  });
+  video.addEventListener('emptied', () => {
+    video.controls = false;
+    start.hidden = false;
+  });
+  video.addEventListener('pause', updatePlayButton);
+}
+playPair.addEventListener('click', () => {
+  if (pair.every(v => !v.paused)) {
+    for (const video of pair) video.pause();
+    return;
+  }
+  const resume = pair.every(v => v.paused && !v.ended) && Math.abs(pair[0].currentTime - pair[1].currentTime) < 0.25;
+  if (!resume) for (const video of pair) video.currentTime = 0;
+  for (const video of pair) video.play().catch(updatePlayButton);
+});
 for (const button of buttons) button.addEventListener('click', () => showTask(button));
 showTask(buttons[0]);
 picker.hidden = false;
+playPair.hidden = false;
 document.getElementById('copy').hidden = false;
 const button = document.getElementById('copy');
 button.addEventListener('click', async () => {

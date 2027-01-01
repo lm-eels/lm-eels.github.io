@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot</title>
 <link rel="canonical" href="https://lm-eels.github.io/">
-<link rel="alternate" type="application/pdf" href="https://lm-eels.github.io/lm-eels-v1-corrected.pdf">
+<link rel="alternate" type="application/pdf" href="https://lm-eels.github.io/lm-eels.pdf">
 <link rel="alternate" type="application/x-bibtex" href="https://lm-eels.github.io/lm-eels-v1.bib">
 <meta name="citation_title" content="LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot">
 <meta name="citation_author" content="Sapan Santosh Agrawal">
@@ -36,7 +36,7 @@
 <meta name="citation_author_institution" content="California Institute of Technology (caltech.edu) - US">
 <meta name="citation_author_institution" content="Jet Propulsion Laboratory (jpl.nasa.gov) - US">
 <meta name="citation_publication_date" content="2026/12/31">
-<meta name="citation_pdf_url" content="https://lm-eels.github.io/lm-eels-v1-corrected.pdf">
+<meta name="citation_pdf_url" content="https://lm-eels.github.io/lm-eels.pdf">
 <meta name="citation_abstract_html_url" content="https://lm-eels.github.io/">
 <link rel="icon" href="figures/mark.svg" type="image/svg+xml">
 <style>
@@ -245,7 +245,7 @@ footer span{font-size:16px;margin-left:4px}
     <p class="institutions"><span title="Independent (independent-researcher.org) - US"><sup>1</sup>Independent</span> <span title="Georgia Institute of Technology (gatech.edu) - US"><sup>2</sup>Georgia Institute of Technology</span> <span title="California Institute of Technology (caltech.edu) - US"><sup>3</sup>California Institute of Technology</span> <span title="Jet Propulsion Laboratory (jpl.nasa.gov) - US"><sup>4</sup>Jet Propulsion Laboratory</span></p>
   </div>
   <div class="actions">
-    <a class="primary" href="lm-eels-v1-corrected.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Paper (PDF)</a>
+    <a class="primary" href="lm-eels.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Paper (PDF)</a>
     <a class="secondary" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13.5c0-5.1 2.4-8.2 7.2-9.2v2.5C7.6 7.6 6.4 9 6.2 11H11v8H3zm10.5 0c0-5.1 2.4-8.2 7.2-9.2v2.5c-2.6.8-3.8 2.2-4 4.2h4.8v8h-8z"/></svg>Cite this paper</a>
   </div>
 </header>
@@ -254,7 +254,7 @@ footer span{font-size:16px;margin-left:4px}
     <img src="figures/figure-1.png" width="1581" height="796" fetchpriority="high" alt="Generalist humanoids on Earth and specialized robots for space flank LM-EELS, shown moving on red-lit sand, transferring a sample and cleaning a solar panel and camera.">
   </a>
   <figcaption>
-    <span><a class="fig-link" href="lm-eels-v1-corrected.pdf#page=1" aria-label="Figure 1 in the paper">Fig. 1</a> LM-EELS extends the idea of general-purpose robots on Earth to space exploration.</span>
+    <span><a class="fig-link" href="lm-eels.pdf#page=1" aria-label="Figure 1 in the paper">Fig. 1</a> LM-EELS extends the idea of general-purpose robots on Earth to space exploration.</span>
     <a class="full-size" href="figures/figure-1.png">Full size <span aria-hidden="true">↗</span></a>
   </figcaption>
 </figure>
@@ -263,7 +263,7 @@ footer span{font-size:16px;margin-left:4px}
   <p>Recent advances in generalist robot models and versatile embodiments, such as humanoids, are enabling robots to perform an increasingly diverse range of tasks in human-centered environments. Planetary exploration demands comparable versatility, but under stringent size, weight, and power (SWaP) constraints and in extreme, unstructured terrain that makes many terrestrial embodiments difficult to deploy. We investigate whether this emerging paradigm of general-purpose robotics can be extended to planetary exploration.</p>
   <figure class="tracking">
     <img src="figures/tracking.png" loading="lazy" width="900" height="600" alt="Diagram showing the displacement from the current gripper position to its target.">
-    <figcaption><a class="fig-link" href="lm-eels-v1-corrected.pdf#page=4" aria-label="Figure 2 in the paper">Fig. 2</a> End-effector tracking</figcaption>
+    <figcaption><a class="fig-link" href="lm-eels.pdf#page=4" aria-label="Figure 2 in the paper">Fig. 2</a> End-effector tracking</figcaption>
   </figure>
   <p>We explore one path toward this goal by pairing generalist robot policies with a versatile planetary embodiment. We realize this embodiment as LM-EELS by extending EELS [25, 27], an extreme-terrain robot, into a loco-manipulator that uses its articulated body for locomotion, support, and manipulation. Policies developed for conventional terrestrial robots, however, cannot directly control LM-EELS due to differences in morphology, observation space, and action space. We bridge this embodiment gap by aligning visual observations and task-space actions, and develop a constrained whole-body controller that realizes policy commands on LM-EELS without target-embodiment policy training.</p>
   <p>Through hardware experiments, we characterize generalization gaps across three dimensions: task, embodiment, and environment. Existing generalist policies exhibit a substantial task-generalization gap, failing zero-shot on three space-relevant manipulation tasks even on the terrestrial embodiment. Following task-specific adaptation, our pipeline enables policy transfer to LM-EELS without target-embodiment training. Performance generally declines after transfer, although mean progress improves on some tasks. Deployment in a Mars-analogue environment further exposes an environment-generalization gap. Qualitative demonstrations of locomotion and transitions to supported manipulation complement these results. Together, our findings identify task, embodiment, and environment generalization as distinct challenges and opportunities on the path toward general-purpose space exploration.</p>
@@ -340,7 +340,7 @@ footer span{font-size:16px;margin-left:4px}
       </figure>
     </div>
   </div>
-  <p class="camera-note">Each video shows a 4.8-second excerpt. See <a href="lm-eels-v1-corrected.pdf#page=6">Fig. 3</a> for onboard camera views.</p>
+  <p class="camera-note">Each video shows a 4.8-second excerpt. See <a href="lm-eels.pdf#page=6">Fig. 3</a> for onboard camera views.</p>
 </section>
 <section id="citation" aria-labelledby="bib-title">
   <div class="section-head">

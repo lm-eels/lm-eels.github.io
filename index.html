@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot</title>
 <link rel="canonical" href="https://lm-eels.github.io/">
-<link rel="alternate" type="application/pdf" href="https://lm-eels.github.io/lm-eels-v1.pdf">
+<link rel="alternate" type="application/pdf" href="https://lm-eels.github.io/lm-eels-v1-corrected.pdf">
 <link rel="alternate" type="application/x-bibtex" href="https://lm-eels.github.io/lm-eels-v1.bib">
 <meta name="citation_title" content="LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot">
 <meta name="citation_author" content="Sapan Santosh Agrawal">
@@ -17,121 +17,295 @@
 <meta name="citation_author" content="Radha Saraf">
 <meta name="citation_author_institution" content="Independent (independent-researcher.org) - US">
 <meta name="citation_author" content="Lekha Walajapet Mohan">
+<meta name="citation_author_institution" content="Independent (independent-researcher.org) - US">
 <meta name="citation_author" content="Sri Sadhan Jujjavarapu">
 <meta name="citation_author_institution" content="Independent (independent-researcher.org) - US">
 <meta name="citation_author" content="Anchal Goyanka">
 <meta name="citation_author_institution" content="Independent (independent-researcher.org) - US">
 <meta name="citation_author" content="Ajinkya Kamat">
+<meta name="citation_author_institution" content="Independent (independent-researcher.org) - US">
 <meta name="citation_author" content="Michael Paton">
+<meta name="citation_author_institution" content="California Institute of Technology (caltech.edu) - US">
 <meta name="citation_author" content="Masahiro Ono">
 <meta name="citation_author_institution" content="Georgia Institute of Technology (gatech.edu) - US">
 <meta name="citation_author" content="Kalind Carpenter">
+<meta name="citation_author_institution" content="California Institute of Technology (caltech.edu) - US">
 <meta name="citation_author" content="Joel W. Burdick">
 <meta name="citation_author_institution" content="California Institute of Technology (caltech.edu) - US">
 <meta name="citation_author" content="Rohan Thakker">
 <meta name="citation_author_institution" content="California Institute of Technology (caltech.edu) - US">
 <meta name="citation_author_institution" content="Jet Propulsion Laboratory (jpl.nasa.gov) - US">
 <meta name="citation_publication_date" content="2026/12/31">
-<meta name="citation_pdf_url" content="https://lm-eels.github.io/lm-eels-v1.pdf">
+<meta name="citation_pdf_url" content="https://lm-eels.github.io/lm-eels-v1-corrected.pdf">
 <meta name="citation_abstract_html_url" content="https://lm-eels.github.io/">
+<link rel="icon" href="figures/mark.svg" type="image/svg+xml">
 <style>
-:root{
-  --ink:#152a3a;--link:#194963;--muted:#526370;--rule:#d9e0e3;
-  --serif:Georgia,"Times New Roman","Liberation Serif",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+:root {
+  --navy:#0b2447; --ink:#192e47; --blue:#205c9a; --mars:#b63524;
+  --muted:#52657a; --line:#dce3eb; --ice:#eef5fa; --clay:#fcf1ed;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
-html{background:white;color:var(--ink);font:16px var(--sans);-webkit-text-size-adjust:100%}
-body{margin:0}
-main{max-width:850px;width:calc(100% - 72px);margin:0 auto;padding:52px 0 56px}
+html{background:white;color:var(--ink);font:16px/1.5 var(--sans);-webkit-text-size-adjust:100%;scroll-padding:24px}
+body,h1,h2,h3,figure,p,pre{margin:0}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+button{color:inherit;background:white;padding:0;border:0;cursor:pointer;font:inherit}
+a{color:var(--blue);text-decoration-color:#aec1d7;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #cb4c2d;outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{display:block;padding:8px 16px;text-align:center}
+main{width:min(850px,100% - 72px);margin:auto;padding-bottom:48px}
 header{text-align:center}
-.eyebrow,.cite-head,.actions,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.eyebrow,.cite-head{justify-content:space-between}
-.eyebrow{border-top:2px solid var(--ink);padding-top:15px;font-size:13px;line-height:1.5;color:var(--muted)}
-.classification{display:flex;align-items:center;gap:13px}
-.classification strong{color:#8b3c29;text-transform:uppercase;font-size:12px;letter-spacing:.13em}
-.version{border-left:1px solid #b8c2c8;padding-left:13px;line-height:1.05}
-h1,h2,p,pre{margin:0}
-h1,h2,.authors{font-family:var(--serif)}
-h1{font-weight:500;line-height:1.13;font-size:clamp(31px,4.4vw,45px);letter-spacing:-.023em;
-  margin:31px auto 20px;text-wrap:balance;max-width:840px;hyphens:none;overflow-wrap:break-word}
-.authors{font-size:21px;line-height:1.58;text-wrap:balance}
-.author{display:inline-block}
-sup{font:normal .64em var(--sans);padding-left:2px;color:var(--link)}
-.institutions{font-size:14px;line-height:1.55;color:var(--muted);margin:5px auto 0}
-.institutions span{display:inline-block;margin:0 8px}
-.institutions sup{margin-right:4px;font-size:.76em}
-.actions{justify-content:center;margin:25px 0 33px;gap:14px 24px}
-a{color:var(--link);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-.actions a,.tools a,button{font:600 14px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
-.primary{background:var(--link);color:#fff;text-decoration:none;border-radius:5px;min-height:44px;padding:11px 19px}
-.primary:hover{background:#0e354d}
-svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
-:focus-visible{outline:3px solid #ad512e;outline-offset:4px}
-section{border-top:1px solid var(--rule);padding:25px 0 30px}
-h2{font-size:28px;letter-spacing:-.02em;font-weight:600;line-height:1.22}
-#abstract p{margin-top:14px;color:#22303a;font:18px/1.57 var(--serif);text-align:left}
-.cite-head{margin-bottom:17px}
-.tools{gap:18px}
-.tools a,button{font-size:13px}
-button{border:1px solid #bac8cf;border-radius:4px;background:white;color:var(--link);padding:8px 12px;cursor:pointer;min-height:36px}
-button:hover{background:#f5f8fa}
-pre{padding:20px 22px;white-space:pre-wrap;overflow-wrap:anywhere;line-break:auto;background:#f5f7f8;
-  border-left:3px solid #86a2b1;color:#213a4b;font:13px/1.65 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
-code{font:inherit}
-footer{font-size:13px;color:var(--muted);line-height:1.75;display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap;overflow-wrap:anywhere}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:650px){
-  main{width:calc(100% - 40px);padding:25px 0 32px}
-  h1{font-size:clamp(27px,7.7vw,35px);margin:26px auto 17px;line-height:1.14}
-  .eyebrow{font-size:12px;justify-content:center;gap:7px 14px}
-  .classification{font-size:12px;gap:9px}.classification strong{font-size:11px}
-  .version{padding-left:9px}.authors{font-size:18px}.institutions{font-size:13px}
-  .actions{margin:21px 0 25px;gap:13px 19px}.actions a{font-size:13px}
-  h2{font-size:25px}section{padding:21px 0 24px}#abstract p{font-size:17px;line-height:1.52}
-  pre{font-size:12px;padding:15px 13px}.tools{gap:14px}
-  .tools a,button{min-height:40px}
+.masthead,.publication,nav,.actions,.section-head,.citation-tools,footer{display:flex;align-items:center}
+.masthead,.section-head,footer{justify-content:space-between}
+.masthead{min-height:76px;border-bottom:1px solid var(--line);font-size:14px}
+.publication{gap:13px}
+.publication img{margin-right:1px}
+.publication strong{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--navy)}
+time{font-size:13px;color:var(--muted);padding-left:14px;border-left:1px solid #bbc8d4;line-height:1.15}
+nav{gap:26px}
+nav a,footer a{color:var(--ink);text-decoration:none}
+nav a{font-weight:500;padding:10px 0}
+nav a:hover,footer a:hover{color:var(--blue);text-decoration:underline}
+h1,h2{color:var(--navy);text-wrap:balance}
+h1{
+  font:600 clamp(34px,4.5vw,44px)/1.14 var(--sans);
+  margin:38px auto 23px;letter-spacing:-.043em;
+  max-width:830px
 }
-@media print{
-  main{width:100%;padding:0}.actions,.tools{display:none}section{padding:12pt 0}
-  h1{font-size:25pt}#abstract p{font-size:11pt;line-height:1.35}pre{font-size:8pt}
+h1 span{white-space:nowrap}
+h1 span:first-child{color:var(--blue)}
+.byline{max-width:800px;margin:auto}
+.authors{font-size:18px;line-height:1.65;text-wrap:balance;letter-spacing:-.012em}
+.author,.institutions span{display:inline-block}
+sup{color:var(--blue);font:600 .62em/0 var(--sans);vertical-align:super;padding-left:1.5px}
+.institutions{margin-top:9px;font-size:14px;color:var(--muted);line-height:1.65;display:flex;justify-content:center;gap:1px 20px;flex-wrap:wrap;text-wrap:balance;max-width:480px;margin-inline:auto}
+.institutions sup{font-size:.76em;margin-right:4px;vertical-align:4px}
+.actions{margin:25px auto 33px;gap:12px;justify-content:center;flex-wrap:wrap}
+.actions a,.citation-tools a,.citation-tools button{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:45px;padding:0 20px;font:600 14px/1.25 var(--sans);text-decoration:none;
+  border-radius:7px
 }
-
+.primary{background:var(--navy);color:#fff}
+.primary:hover{background:#174279}
+.secondary,.citation-tools button{color:var(--navy);border:1px solid #c3d0dd}
+.secondary:hover,.citation-tools button:hover{background:var(--ice);border-color:#9eb4cc}
+svg{width:17px;height:17px;flex:none}
+svg:not([fill]){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.overview{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:32px}
+.overview figure{display:grid;grid-template-rows:clamp(165px,29vw,255px) auto;min-width:0}
+.overview img{width:100%;height:100%;border-radius:9px}
+.robot{object-fit:cover;object-position:50% 80%;background:#ae170f}
+.tracking{object-fit:contain;background:#f8ecea}
+.overview figcaption,.camera-note,.version{font-size:13px;color:var(--muted);line-height:1.6}
+.overview figcaption{padding-top:10px}
+.overview a,.camera-note a{
+  display:inline-block;font:600 11px/1.5 var(--mono);letter-spacing:.04em;
+  text-transform:uppercase;text-decoration:none;margin-right:6px;color:var(--blue)
+}
+.overview figure:first-child a{color:var(--mars)}
+.overview a:hover,.camera-note a:hover{text-decoration:underline}
+section{border-top:1px solid var(--line);padding:32px 0 36px}
+h2{font:600 30px/1.2 var(--sans);letter-spacing:-.035em}
+#abstract p{font:19px/1.58 var(--serif);margin:16px 0 0;color:#192c41;text-wrap:pretty}
+.task-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}
+.task-picker button{
+  padding:12px 6px;background:white;border-bottom:2px solid var(--line);
+  color:var(--muted);font-size:15px;line-height:1.4;text-align:center
+}
+.task-picker button span{font:600 .83em var(--mono);letter-spacing:.04em;margin-right:4px}
+.task-picker button[aria-pressed=true]{border-color:var(--navy);color:var(--navy);font-weight:600}
+.task-picker button[aria-pressed=true] span{color:var(--mars)}
+.task-picker button:hover{border-color:var(--blue);color:var(--blue)}
+.task{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.task h3{grid-column:1/-1;margin-top:24px}
+.task-picker:not([hidden])+.comparisons h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.task img{width:100%;border-radius:0 0 7px 7px}
+.task figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:7px 7px 0 0;font-size:14px;font-weight:600}
+.earth figcaption{background:var(--ice);color:#174e86}
+.mars figcaption{background:var(--clay);color:#9e3021}
+.task figcaption span{font-size:13px;font-weight:400}
+.camera-note{margin-top:11px}
+.section-head{flex-wrap:wrap;gap:8px;margin-bottom:17px}
+.citation-tools{gap:16px}
+.citation-tools a,.citation-tools button{font-size:13px;min-height:38px;padding:0 12px;gap:7px}
+.citation-tools a{padding:0}
+.citation-tools a:hover{text-decoration:underline}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:20px 23px;border-radius:8px;line-height:1.65;tab-size:2}
+code{font:13px/1.65 var(--mono);color:#193454}
+.version{margin-top:16px}
+.version strong{color:var(--navy);margin-right:7px}
+.version a{margin-left:4px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:22px;font-size:13px}
+footer a{color:var(--muted)}
+footer span{font-size:16px;margin-left:4px}
+@media(max-width:760px){
+  main{width:calc(100% - 48px)}
+  nav{gap:16px;font-size:13px}
+  .masthead{min-height:66px}
+  h1{font-size:clamp(30px,5.2vw,38px);margin:30px auto 18px}
+  .authors{font-size:16px}
+  .institutions{font-size:13px;gap:0 15px}
+  .task-picker{gap:7px}
+  .task-picker button{font-size:14px;padding-inline:3px;text-wrap:balance}
+  .task-picker button span{display:block;margin:0 0 4px}
+  .overview,.task{gap:10px}
+  .overview figcaption,.camera-note{font-size:12px}
+  .overview{margin-bottom:24px}
+  section{padding:26px 0}
+  #abstract p{font-size:18px}
+}
+@media(max-width:570px){
+  main{width:calc(100% - 36px);padding-bottom:28px}
+  .publication{gap:10px}
+  .publication img{width:32px}
+  nav{display:none}
+  .publication strong{font-size:11px}
+  time{font-size:12px;padding-left:11px}
+  .masthead{min-height:58px;justify-content:center}
+  h1{font-size:clamp(25px,6.5vw,33px);line-height:1.15;margin:26px auto 17px;letter-spacing:-.037em}
+  .authors{font-size:15.5px;line-height:1.58;letter-spacing:-.015em}
+  .institutions{font-size:12.5px;gap:0 13px;margin-top:10px}
+  .actions{margin:20px auto 24px;gap:9px}
+  .actions a{padding:0 13px;gap:7px;font-size:13px}
+  .overview{gap:9px;grid-template-columns:1.33fr 1fr}
+  .overview figure{grid-template-rows:30vw auto}
+  .overview img{border-radius:6px}
+  .overview figcaption{font-size:11.5px;padding-top:7px;line-height:1.45}
+  .overview a{font-size:10px;display:block;margin-bottom:1px}
+  .overview{margin-bottom:19px}
+  section{padding:23px 0 26px}
+  h2{font-size:25px}
+  #abstract p{font-size:17px;line-height:1.55;margin-top:12px}
+  .task-picker{gap:5px;margin:9px 0 14px}
+  .task-picker button{font-size:13px;line-height:1.3}
+  .task{grid-template-columns:1fr;gap:13px}
+  .task figcaption{font-size:13px;padding:8px 11px}
+  .section-head{gap:8px;margin-bottom:12px}
+  .citation-tools{gap:14px}
+  .citation-tools a,.citation-tools button{font-size:12px;gap:5px}
+  pre{padding:15px}
+  code{font-size:12px}
+  .version{font-size:12.5px}
+}
+@media(max-width:362px){
+  .actions{gap:6px}
+  .actions a{font-size:12px;padding-inline:8px;gap:5px}
+  .secondary svg{display:none}
+  .authors{font-size:15px}
+  .task-picker button{font-size:12px}
+}
+@media print {
+  main{width:100%;padding:0}
+  nav,.skip,.actions,.citation-tools,.task-picker,footer{display:none!important}
+  h1{font-size:27pt}
+  .comparisons .task[hidden]{display:grid!important}
+  .comparisons .task h3{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}
+  .task,.overview,#citation{break-inside:avoid}
+  #abstract p{font-size:12pt}
+}
 </style>
 </head>
-<body>
-
+<body id="top">
+<a class="skip" href="#abstract">Skip to abstract</a>
 <main>
 <article>
 <header>
-  <div class="eyebrow">
-    <div class="classification"><strong>Preprint</strong><span class="version">Version 1</span></div>
-    <time datetime="2026-12-31">December 31, 2026 · Pacific Time (PST)</time>
+  <div class="masthead">
+    <div class="publication">
+      <img src="figures/mark.svg" alt="" width="38" height="32">
+      <strong>Preprint</strong>
+      <time datetime="2026-12-31">December 31, 2026 <span>(PST)</span></time>
+    </div>
+    <nav aria-label="On this page">
+      <a href="#abstract">Abstract</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
   </div>
-  <h1>LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot</h1>
-  <p class="authors"><span class="author">Sapan Santosh Agrawal<sup>1</sup>,</span> <span class="author">Kartik Patath<sup>1</sup>,</span> <span class="author">Sai Srivatsava Vemu<sup>1</sup>,</span> <span class="author">Radha Saraf<sup>1</sup>,</span> <span class="author">Lekha Walajapet Mohan,</span> <span class="author">Sri Sadhan Jujjavarapu<sup>1</sup>,</span> <span class="author">Anchal Goyanka<sup>1</sup>,</span> <span class="author">Ajinkya Kamat,</span> <span class="author">Michael Paton,</span> <span class="author">Masahiro Ono<sup>2</sup>,</span> <span class="author">Kalind Carpenter,</span> <span class="author">Joel W. Burdick<sup>3</sup>,</span> <span class="author">Rohan Thakker<sup>3,4</sup></span></p>
-  <p class="institutions"><span><sup>1</sup>Independent (independent-researcher.org) - US</span> <span><sup>2</sup>Georgia Institute of Technology (gatech.edu) - US</span> <span><sup>3</sup>California Institute of Technology (caltech.edu) - US</span> <span><sup>4</sup>Jet Propulsion Laboratory (jpl.nasa.gov) - US</span></p>
+  <h1><span>LM-EELS:</span> Towards <span>General-Purpose</span> Space Exploration with a Versatile <span>Loco-Manipulator</span> <span>Snake Robot</span></h1>
+  <div class="byline">
+    <p class="authors"><span class="author">Sapan Santosh Agrawal<sup>1</sup>,</span> <span class="author">Kartik Patath<sup>1</sup>,</span> <span class="author">Sai Srivatsava Vemu<sup>1</sup>,</span> <span class="author">Radha Saraf<sup>1</sup>,</span> <span class="author">Lekha Walajapet Mohan<sup>1</sup>,</span> <span class="author">Sri Sadhan Jujjavarapu<sup>1</sup>,</span> <span class="author">Anchal Goyanka<sup>1</sup>,</span> <span class="author">Ajinkya Kamat<sup>1</sup>,</span> <span class="author">Michael Paton<sup>3</sup>,</span> <span class="author">Masahiro Ono<sup>2</sup>,</span> <span class="author">Kalind Carpenter<sup>3</sup>,</span> <span class="author">Joel W. Burdick<sup>3</sup>,</span> <span class="author">Rohan Thakker<sup>3,4</sup></span></p>
+    <p class="institutions"><span title="Independent (independent-researcher.org) - US"><sup>1</sup>Independent</span> <span title="Georgia Institute of Technology (gatech.edu) - US"><sup>2</sup>Georgia Institute of Technology</span> <span title="California Institute of Technology (caltech.edu) - US"><sup>3</sup>California Institute of Technology</span> <span title="Jet Propulsion Laboratory (jpl.nasa.gov) - US"><sup>4</sup>Jet Propulsion Laboratory</span></p>
+  </div>
   <div class="actions">
-    <a class="primary" href="lm-eels-v1.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Paper (PDF)</a>
-    <a href="#citation">Cite this paper</a>
+    <a class="primary" href="lm-eels-v1-corrected.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Paper (PDF)</a>
+    <a class="secondary" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13.5c0-5.1 2.4-8.2 7.2-9.2v2.5C7.6 7.6 6.4 9 6.2 11H11v8H3zm10.5 0c0-5.1 2.4-8.2 7.2-9.2v2.5c-2.6.8-3.8 2.2-4 4.2h4.8v8h-8z"/></svg>Cite this paper</a>
   </div>
 </header>
-<section id="abstract" aria-labelledby="abstract-label">
-  <h2 id="abstract-label">Abstract</h2>
+<div class="overview">
+  <figure>
+    <img class="robot" src="figures/robot.png" width="626" height="379" fetchpriority="high" alt="The articulated LM-EELS robot on red-lit sand with its head-mounted gripper raised.">
+    <figcaption><a href="lm-eels-v1-corrected.pdf#page=1" aria-label="Figure 1 in the paper">Fig. 1</a> LM-EELS in the Mars-analogue testbed</figcaption>
+  </figure>
+  <figure>
+    <img class="tracking" src="figures/tracking.png" width="900" height="600" alt="Diagram showing the displacement from the current gripper position to its target.">
+    <figcaption><a href="lm-eels-v1-corrected.pdf#page=4" aria-label="Figure 2 in the paper">Fig. 2</a> End-effector tracking</figcaption>
+  </figure>
+</div>
+<section id="abstract" aria-labelledby="abstract-title">
+  <h2 id="abstract-title">Abstract</h2>
   <p>Recent advances in generalist robot models and versatile embodiments, such as humanoids, are enabling robots to perform an increasingly diverse range of tasks in human-centered environments. Planetary exploration demands comparable versatility, but under stringent size, weight, and power (SWaP) constraints and in extreme, unstructured terrain that makes many terrestrial embodiments difficult to deploy. We investigate whether this emerging paradigm of general-purpose robotics can be extended to planetary exploration.</p>
   <p>We explore one path toward this goal by pairing generalist robot policies with a versatile planetary embodiment. We realize this embodiment as LM-EELS by extending EELS [25, 27], an extreme-terrain robot, into a loco-manipulator that uses its articulated body for locomotion, support, and manipulation. Policies developed for conventional terrestrial robots, however, cannot directly control LM-EELS due to differences in morphology, observation space, and action space. We bridge this embodiment gap by aligning visual observations and task-space actions, and develop a constrained whole-body controller that realizes policy commands on LM-EELS without target-embodiment policy training.</p>
   <p>Through hardware experiments, we characterize generalization gaps across three dimensions: task, embodiment, and environment. Existing generalist policies exhibit a substantial task-generalization gap, failing zero-shot on three space-relevant manipulation tasks even on the terrestrial embodiment. Following task-specific adaptation, our pipeline enables policy transfer to LM-EELS without target-embodiment training. Performance generally declines after transfer, although mean progress improves on some tasks. Deployment in a Mars-analogue environment further exposes an environment-generalization gap. Qualitative demonstrations of locomotion and transitions to supported manipulation complement these results. Together, our findings identify task, embodiment, and environment generalization as distinct challenges and opportunities on the path toward general-purpose space exploration.</p>
 </section>
-<section id="citation" aria-labelledby="citation-label">
-  <div class="cite-head">
-    <h2 id="citation-label">BibTeX</h2>
-    <div class="tools">
-      <a href="lm-eels-v1.bib" download>Download .bib</a>
-      <button type="button" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg> <span>Copy BibTeX</span></button>
+<section id="tasks" aria-labelledby="tasks-title">
+  <h2 id="tasks-title">Manipulation tasks</h2>
+  <div class="task-picker" hidden role="group" aria-label="Choose a manipulation task">
+    <button type="button" aria-controls="task-1"><span>T1</span> Test-tube transfer</button>
+    <button type="button" aria-controls="task-2"><span>T2</span> Camera-lens cleaning</button>
+    <button type="button" aria-controls="task-3"><span>T3</span> Solar-panel cleaning</button>
+  </div>
+  <div class="comparisons">
+    <div class="task" id="task-1">
+      <h3>Test-tube transfer</h3>
+      <figure class="earth">
+        <figcaption>SO-101 <span>Earth</span></figcaption>
+        <img src="figures/earth-1.png" loading="lazy" width="442" height="247" alt="Test-tube transfer with SO-101 on Earth, including the onboard camera view.">
+      </figure>
+      <figure class="mars">
+        <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
+        <img src="figures/mars-1.png" loading="lazy" width="442" height="247" alt="Test-tube transfer with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+      </figure>
+    </div>
+    <div class="task" id="task-2">
+      <h3>Camera-lens cleaning</h3>
+      <figure class="earth">
+        <figcaption>SO-101 <span>Earth</span></figcaption>
+        <img src="figures/earth-2.png" loading="lazy" width="442" height="247" alt="Camera-lens cleaning with SO-101 on Earth, including the onboard camera view.">
+      </figure>
+      <figure class="mars">
+        <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
+        <img src="figures/mars-2.png" loading="lazy" width="442" height="247" alt="Camera-lens cleaning with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+      </figure>
+    </div>
+    <div class="task" id="task-3">
+      <h3>Solar-panel cleaning</h3>
+      <figure class="earth">
+        <figcaption>SO-101 <span>Earth</span></figcaption>
+        <img src="figures/earth-3.png" loading="lazy" width="442" height="247" alt="Solar-panel cleaning with SO-101 on Earth, including the onboard camera view.">
+      </figure>
+      <figure class="mars">
+        <figcaption>LM-EELS <span>Mars analogue</span></figcaption>
+        <img src="figures/mars-3.png" loading="lazy" width="442" height="247" alt="Solar-panel cleaning with LM-EELS in the Mars-analogue testbed, including the onboard camera view.">
+      </figure>
     </div>
   </div>
-
+  <p class="camera-note"><a href="lm-eels-v1-corrected.pdf#page=6" aria-label="Figure 3 in the paper">Fig. 3</a> Insets show the view from each robot’s onboard camera.</p>
+</section>
+<section id="citation" aria-labelledby="bib-title">
+  <div class="section-head">
+    <h2 id="bib-title">BibTeX</h2>
+    <div class="citation-tools">
+      <a href="lm-eels-v1.bib" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download .bib</a>
+      <button type="button" id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg> <span>Copy BibTeX</span></button>
+    </div>
+  </div>
   <pre><code id="entry">@misc{lmeels2026,
   author       = {Sapan Santosh Agrawal and Kartik Patath and Sai Srivatsava Vemu and Radha Saraf and Lekha Walajapet Mohan and Sri Sadhan Jujjavarapu and Anchal Goyanka and Ajinkya Kamat and Michael Paton and Masahiro Ono and Kalind Carpenter and Joel W. Burdick and Rohan Thakker},
   title        = {{LM-EELS: Towards General-Purpose Space Exploration with a Versatile Loco-Manipulator Snake Robot}},
@@ -143,11 +317,28 @@ footer{font-size:13px;color:var(--muted);line-height:1.75;display:flex;align-ite
 }
 </code></pre>
   <span id="message" class="sr" role="status"></span>
+  <p class="version" id="version"><strong>Version 1</strong> Updated to include four missing affiliation markers. <a href="lm-eels-v1.pdf">Original PDF</a></p>
 </section>
-<footer>Permanent link <a href="https://lm-eels.github.io/">https://lm-eels.github.io/</a></footer>
+<footer>
+  <a href="https://lm-eels.github.io/">lm-eels.github.io</a>
+  <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+</footer>
 </article>
 </main>
 <script>
+const picker = document.querySelector('.task-picker');
+const buttons = picker.querySelectorAll('button');
+const showTask = selected => {
+  for (const button of buttons) {
+    const active = button === selected;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+  }
+};
+for (const button of buttons) button.addEventListener('click', () => showTask(button));
+showTask(buttons[0]);
+picker.hidden = false;
+document.getElementById('copy').hidden = false;
 const button = document.getElementById('copy');
 button.addEventListener('click', async () => {
   const code = document.getElementById('entry');
@@ -167,7 +358,6 @@ button.addEventListener('click', async () => {
     ? 'BibTeX copied.' : 'Copy the selected citation with Ctrl+C or Command+C.';
   setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 2300);
 });
-
 </script>
 </body>
 </html>

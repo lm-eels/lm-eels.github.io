@@ -85,6 +85,8 @@ h1 span:first-child{color:var(--blue)}
 sup{color:var(--blue);font:600 .62em/0 var(--sans);vertical-align:super;padding-left:1.5px}
 .institutions{margin-top:9px;font-size:14px;color:var(--muted);line-height:1.65;display:flex;justify-content:center;gap:1px 20px;flex-wrap:wrap;text-wrap:balance;max-width:480px;margin-inline:auto}
 .institutions sup{font-size:.76em;margin-right:4px;vertical-align:4px}
+.authorship{margin-top:6px;color:var(--muted);font-size:13px}
+.first-author,.authorship span{color:var(--blue);font-size:1.18em;line-height:0;font-weight:600}
 .actions{margin:25px auto 33px;gap:12px;justify-content:center;flex-wrap:wrap}
 .actions a,.citation-tools a,.citation-tools button{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -241,8 +243,9 @@ footer span{font-size:16px;margin-left:4px}
   </div>
   <h1><span>LM-EELS:</span> Towards <span>General-Purpose</span> Space Exploration with a Versatile <span>Loco-Manipulator</span> <span>Snake Robot</span></h1>
   <div class="byline">
-    <p class="authors"><span class="author">Sapan Santosh Agrawal<sup>1</sup>,</span> <span class="author">Kartik Patath<sup>1</sup>,</span> <span class="author">Sai Srivatsava Vemu<sup>1</sup>,</span> <span class="author">Radha Saraf<sup>1</sup>,</span> <span class="author">Lekha Walajapet Mohan<sup>1</sup>,</span> <span class="author">Sri Sadhan Jujjavarapu<sup>1</sup>,</span> <span class="author">Anchal Goyanka<sup>1</sup>,</span> <span class="author">Ajinkya Kamat<sup>1</sup>,</span> <span class="author">Michael Paton<sup>3</sup>,</span> <span class="author">Masahiro Ono<sup>2</sup>,</span> <span class="author">Kalind Carpenter<sup>3</sup>,</span> <span class="author">Joel W. Burdick<sup>3</sup>,</span> <span class="author">Rohan Thakker<sup>3,4</sup></span></p>
+    <p class="authors"><span class="author">Sapan Santosh Agrawal<sup>1,<span class="first-author" role="img" aria-label="Shared first author">*</span></sup>,</span> <span class="author">Kartik Patath<sup>1,<span class="first-author" role="img" aria-label="Shared first author">*</span></sup>,</span> <span class="author">Sai Srivatsava Vemu<sup>1,<span class="first-author" role="img" aria-label="Shared first author">*</span></sup>,</span> <span class="author">Radha Saraf<sup>1,<span class="first-author" role="img" aria-label="Shared first author">*</span></sup>,</span> <span class="author">Lekha Walajapet Mohan<sup>1</sup>,</span> <span class="author">Sri Sadhan Jujjavarapu<sup>1</sup>,</span> <span class="author">Anchal Goyanka<sup>1</sup>,</span> <span class="author">Ajinkya Kamat<sup>1</sup>,</span> <span class="author">Michael Paton<sup>3</sup>,</span> <span class="author">Masahiro Ono<sup>2</sup>,</span> <span class="author">Kalind Carpenter<sup>3</sup>,</span> <span class="author">Joel W. Burdick<sup>3</sup>,</span> <span class="author">Rohan Thakker<sup>3,4,<span class="first-author" role="img" aria-label="Shared first author">*</span></sup></span></p>
     <p class="institutions"><span title="Independent (independent-researcher.org) - US"><sup>1</sup>Independent</span> <span title="Georgia Institute of Technology (gatech.edu) - US"><sup>2</sup>Georgia Institute of Technology</span> <span title="California Institute of Technology (caltech.edu) - US"><sup>3</sup>California Institute of Technology</span> <span title="Jet Propulsion Laboratory (jpl.nasa.gov) - US"><sup>4</sup>Jet Propulsion Laboratory</span></p>
+    <p class="authorship"><span aria-hidden="true">*</span> These authors share first authorship.</p>
   </div>
   <div class="actions">
     <a class="primary" href="lm-eels.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download Paper (PDF)</a>
@@ -361,7 +364,7 @@ footer span{font-size:16px;margin-left:4px}
 }
 </code></pre>
   <span id="message" class="sr" role="status"></span>
-  <p class="version" id="version"><strong>Version 1</strong> Updated to include four missing affiliation markers. <a href="lm-eels-v1.pdf">Original PDF</a></p>
+  <p class="version" id="version"><strong>Version 1</strong> Updated to show affiliations and shared first authorship. <a href="lm-eels-v1.pdf">Original PDF</a></p>
 </section>
 <footer>
   <a href="https://lm-eels.github.io/">lm-eels.github.io</a>
